@@ -1,0 +1,37 @@
+name: ci
+
+# Lint and tests only. No secrets, no deploy, no external registries, read-only token.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: shellcheck (errors only)
+        run: |
+          set -euo pipefail
+          git ls-files '*.sh' | xargs -r shellcheck --severity=error
+      - name: python syntax
+        run: |
+          set -euo pipefail
+          git ls-files '*.py' | xargs -r python3 -m py_compile
+      - name: basic SQL check
+        run: python3 scripts/ci/check_sql.py
+      - name: Makefile syntax
+        run: bash scripts/ci/check_makefile.sh
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: "repository hygiene (generic checks: secrets, private IPs, internal-style hosts, hard-coded buckets, IDE files)"
+        run: bash scripts/ci/test_repo_hygiene.sh
+      - name: GADM gate stops the default build
+        run: bash scripts/ci/test_gadm_gate.sh

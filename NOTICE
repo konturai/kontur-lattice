@@ -1,0 +1,55 @@
+NOTICE
+
+This project is a derivative work of Kontur's open-source geocint pipeline repositories
+(geocint, geocint-runner, geocint-openstreetmap, geocint-mapaction), published under the MIT licence.
+
+Code licence
+------------
+Copyright (c) 2019-2025 Kontur Inc.
+Released under the MIT License. See the LICENSE file. The copyright notice and the permission notice
+must be retained in all copies or substantial portions of the code.
+
+OpenStreetMap data (ODbL)
+-------------------------
+Parts of this pipeline read, process and produce data derived from OpenStreetMap.
+
+  (c) OpenStreetMap contributors
+  https://www.openstreetmap.org/copyright
+
+OpenStreetMap data is available under the Open Database License (ODbL) 1.0:
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Share-alike: any database derived from OpenStreetMap data (a "Derived Database" under the ODbL,
+for example H3 statistics, extracts, or boundary and infrastructure layers built from OSM) must, when publicly
+used or distributed, be offered under the ODbL, keep the attribution above, and keep an open copy
+available. Maps and images rendered from such data ("Produced Works") need the attribution
+"(c) OpenStreetMap contributors" but are not themselves subject to share-alike. Check each output layer
+before publishing it.
+
+Other share-alike (ODbL) sources
+--------------------------------
+Outputs that incorporate these sources inherit ODbL share-alike and attribution duties:
+  - Microsoft Building Footprints and Microsoft roads (ODbL)
+  - healthsites.io health facility data (ODbL)
+  - MapSwipe and HOT Tasking Manager derived data (OSM-based, ODbL)
+
+Attribution-required sources (verify the exact licence per dataset before publishing)
+-------------------------------------------------------------------------------------
+  - GHSL (JRC): CC BY 4.0
+  - WorldPop: CC BY 4.0
+  - WRI Global Power Plant Database: CC BY 4.0
+  - OCHA / HDX Common Operational Datasets: licence varies per dataset (often CC BY-IGO or CC BY)
+  - INFORM Risk Index, UNDP HDI, World Bank: CC BY (4.0 or 3.0 IGO) as published by each source
+  - LINZ New Zealand building outlines: CC BY 4.0
+  - Meta (Facebook) Data for Good population and roads: terms differ by dataset; verify
+  - Foursquare Open Source Places: Apache-2.0; verify the dataset terms
+  - Wikidata: CC0; Natural Earth, NGA World Port Index, OurAirports, SRTM, GMTED, US Census: public domain / open
+
+Sources excluded from the public release
+-----------------------------------------
+  - GADM (Database of Global Administrative Areas): non-commercial licence, no redistribution. GADM data and layers
+    derived from it are excluded from any public release. The GADM input target is disabled by default
+    (set GADM_ALLOW=1 only if you hold your own licence). See docs/GADM_EXCLUDED_TARGETS.md.
+
+This list is informational, was compiled from public documentation and is not legal advice. Each input dataset
+keeps its own licence; confirm it before publishing any derived layer.
